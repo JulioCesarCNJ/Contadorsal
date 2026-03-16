@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Salário por Segundo</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; background: #f5f5f5;}
+    .container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px #ccc; max-width: 400px; margin: auto;}
+    input, button { padding: 8px; margin: 10px;}
+    #contador { font-size: 2em; margin-top: 20px; color: #008000; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Calculadora de Salário por Segundo</h2>
+    <label for="salario">Seu salário em 30 dias:</label><br>
+    <input type="number" id="salario" placeholder="Ex: 3000.00"><br>
+    <button onclick="iniciarContador()">Calcular</button>
+    <div id="contador"></div>
+  </div>
+
+  <script>
+    let salarioPorSegundo = 0;
+    let ganhoAcumulado = 0;
+    let timer = null;
+
+    function iniciarContador() {
+      const salario = parseFloat(document.getElementById('salario').value);
+      if (isNaN(salario) || salario <= 0) {
+        alert("Informe um salário válido.");
+        return;
+      }
+      clearInterval(timer);
+      // 30 dias * 24 horas * 60 minutos * 60 segundos
+      const segundosEm30Dias = 30 * 24 * 60 * 60;
+      salarioPorSegundo = salario / segundosEm30Dias;
+      ganhoAcumulado = 0;
+      document.getElementById('contador').textContent = "R$ 0,00";
+      timer = setInterval(() => {
+        ganhoAcumulado += salarioPorSegundo;
+        document.getElementById('contador').textContent =
+          "R$ " + ganhoAcumulado.toFixed(2).replace(".", ",");
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
